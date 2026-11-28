@@ -1160,8 +1160,6 @@
 
     artFiles.forEach((src, index) => {
       const artId = `art${index + 1}`;
-      const likedKey = `well1367_liked_${artId}`;
-      const isLiked = localStorage.getItem(likedKey) === 'true';
 
       const item = document.createElement('div');
       item.className = 'item';
@@ -1194,14 +1192,14 @@
       likeBar.className = 'like-bar';
 
       const likeButton = document.createElement('button');
-      likeButton.className = 'like-button' + (isLiked ? ' liked' : '');
+      likeButton.className = 'like-button';
       likeButton.type = 'button';
       likeButton.dataset.art = artId;
 
       likeButton.innerHTML = `
         <img
           class="like-icon"
-          src="${isLiked ? 'images/like-on.png' : 'images/like-off.png'}"
+          src="images/like-off.png"
           alt="Лайк"
           width="18"
           height="18"
@@ -1213,19 +1211,6 @@
       likeButton.addEventListener('click', async event => {
         event.stopPropagation();
 
-        const likedKey = `well1367_liked_${artId}`;
-
-        if (localStorage.getItem(likedKey) === 'true') {
-          likeButton.classList.add('liked');
-          likeButton.querySelector('.like-icon').src = 'images/like-on.png';
-          return;
-        }
-
-        localStorage.setItem(likedKey, 'true');
-
-        likeButton.classList.add('liked');
-        likeButton.querySelector('.like-icon').src = 'images/like-on.png';
-
         likeButton.classList.remove('animate');
         void likeButton.offsetWidth;
         likeButton.classList.add('animate');
@@ -1234,8 +1219,8 @@
           likeButton.classList.remove('animate');
         }, 700);
 
-        if (typeof window.addLike === 'function') {
-          await window.addLike(artId);
+        if (typeof window.toggleLike === 'function') {
+          await window.toggleLike(artId, likeButton);
         }
       });
 
@@ -1316,14 +1301,27 @@
       artLikes: {}
     };
 
+    function getOrCreateUserId() {
+      let uid = localStorage.getItem('well1367_uid');
+
+      if (!uid) {
+        uid = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('well1367_uid', uid);
+      }
+
+      return uid;
+    }
+
     function updateNumbers() {
       visitCount.textContent = Number(window.SITE_STATS.visits || 0).toLocaleString('ru-RU');
       reactionCount.textContent = Number(window.SITE_STATS.likes || 0).toLocaleString('ru-RU');
 
       document.querySelectorAll('.item').forEach(item => {
         const artId = item.dataset.artId;
-        const likedKey = `well1367_liked_${artId}`;
-        const count = Number(window.SITE_STATS.artLikes[artId] || 0);
+        const info = window.SITE_STATS.artLikes[artId] || {};
+        const count = Number(info.count || 0);
+        const liked = Boolean(info.liked);
+
         const label = item.querySelector('.like-count');
         const button = item.querySelector('.like-button');
         const icon = item.querySelector('.like-icon');
@@ -1333,8 +1331,6 @@
         }
 
         if (button && icon) {
-          const liked = localStorage.getItem(likedKey) === 'true';
-
           button.classList.toggle('liked', liked);
           icon.src = liked ? 'images/like-on.png' : 'images/like-off.png';
         }
@@ -1345,7 +1341,11 @@
       if (!sb) return;
 
       try {
-        const { data, error } = await sb.rpc('get_site_data');
+        const uid = getOrCreateUserId();
+
+        const { data, error } = await sb.rpc('get_site_data', {
+          p_user_id: uid
+        });
 
         if (error) throw error;
 
@@ -1357,72 +1357,3 @@
       } catch (error) {
         console.error('Ошибка загрузки статистики:', error);
       }
-    }
-
-    async function addVisit() {
-      if (!sb) return;
-
-      if (sessionStorage.getItem('well1367_visit_counted')) {
-        return;
-      }
-
-      sessionStorage.setItem('well1367_visit_counted', 'true');
-
-      try {
-        const { data, error } = await sb.rpc('add_visit');
-
-        if (error) throw error;
-
-        window.SITE_STATS.visits = Number(data || window.SITE_STATS.visits);
-        updateNumbers();
-      } catch (error) {
-        console.error('Ошибка добавления посещения:', error);
-      }
-    }
-
-    window.addLike = async function (artId) {
-      if (!sb) return;
-
-      const likedKey = `well1367_liked_${artId}`;
-
-      if (localStorage.getItem(likedKey) === 'true') {
-        return;
-      }
-
-      try {
-        const { data, error } = await sb.rpc('like_art', {
-          p_art_id: artId
-        });
-
-        if (error) throw error;
-
-        localStorage.setItem(likedKey, 'true');
-
-        window.SITE_STATS.artLikes[artId] = Number(data || 0);
-        window.SITE_STATS.likes = Number(window.SITE_STATS.likes || 0) + 1;
-
-        updateNumbers();
-        await loadSiteData();
-      } catch (error) {
-        console.error('Ошибка сохранения лайка:', error);
-
-        localStorage.removeItem(likedKey);
-
-        const button = document.querySelector(`.like-button[data-art="${artId}"]`);
-
-        if (button) {
-          button.classList.remove('liked');
-          button.querySelector('.like-icon').src = 'images/like-off.png';
-        }
-
-        alert('Лайк не сохранился. Проверь SQL в Supabase.');
-      }
-    };
-
-    loadSiteData();
-    addVisit();
-
-    setInterval(loadSiteData, 10000);
-  </script>
-</body>
-</html>

@@ -525,7 +525,7 @@
     }
 
     .like-button.animate .like-icon {
-      animation: likeReaction 0.65s cubic-bezier(0.22, 1.4, 0.36, 1);
+      animation: likeReaction 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes likeReaction {
@@ -1105,15 +1105,6 @@
         <span>Количество реакций:</span>
         <span id="reactionCount">0</span>
       </div>
-
-      <button
-        type="button"
-        id="userCodeBtn"
-        title="Код пользователя для синхронизации лайков между устройствами"
-        style="margin-top:10px;background:none;border:1px solid currentColor;border-radius:8px;padding:4px 10px;color:inherit;font:inherit;cursor:pointer;opacity:.75;"
-      >
-        👤 Код
-      </button>
     </div>
   </footer>
 
@@ -1144,8 +1135,6 @@
     const avatarSpeech = document.getElementById('avatarSpeech');
     const body = document.body;
 
-    const LIKED_KEY = 'well1367_art_likes';
-
     function closeWelcome() {
       welcome.classList.add('hidden');
 
@@ -1156,42 +1145,6 @@
 
     welcome.addEventListener('click', closeWelcome);
     setTimeout(closeWelcome, 4000);
-
-    function getLikes() {
-      try {
-        return JSON.parse(localStorage.getItem(LIKED_KEY) || '{}');
-      } catch {
-        return {};
-      }
-    }
-
-    function isArtLiked(artId) {
-      try {
-        const map = JSON.parse(localStorage.getItem(LIKED_KEY) || '{}');
-        return Boolean(map[artId]);
-      } catch {
-        return false;
-      }
-    }
-
-    function isArtLikedAny(artId) {
-      if (isArtLiked(artId)) return true;
-      return localStorage.getItem('well1367_liked_' + artId) === 'true';
-    }
-
-    function setArtLiked(artId, liked) {
-      try {
-        const map = JSON.parse(localStorage.getItem(LIKED_KEY) || '{}');
-
-        if (liked) {
-          map[artId] = true;
-        } else {
-          delete map[artId];
-        }
-
-        localStorage.setItem(LIKED_KEY, JSON.stringify(map));
-      } catch {}
-    }
 
     let speechTimer;
 
@@ -1207,7 +1160,6 @@
 
     artFiles.forEach((src, index) => {
       const artId = `art${index + 1}`;
-      const isLiked = isArtLikedAny(artId);
 
       const item = document.createElement('div');
       item.className = 'item';
@@ -1240,13 +1192,13 @@
       likeBar.className = 'like-bar';
 
       const likeButton = document.createElement('button');
-      likeButton.className = 'like-button' + (isLiked ? ' liked' : '');
+      likeButton.className = 'like-button';
       likeButton.type = 'button';
 
       likeButton.innerHTML = `
         <img
           class="like-icon"
-          src="${isLiked ? 'images/like-on.png' : 'images/like-off.png'}"
+          src="images/like-off.png"
           alt="Лайк"
           width="18"
           height="18"
@@ -1258,15 +1210,8 @@
       likeButton.addEventListener('click', async event => {
         event.stopPropagation();
 
-        const wasLiked = isArtLikedAny(artId);
-        const nowLiked = !wasLiked;
-
-        setArtLiked(artId, nowLiked);
-
-        likeButton.classList.toggle('liked', nowLiked);
-        likeButton.querySelector('.like-icon').src = nowLiked
-          ? 'images/like-on.png'
-          : 'images/like-off.png';
+        likeButton.classList.add('liked');
+        likeButton.querySelector('.like-icon').src = 'images/like-on.png';
 
         likeButton.classList.remove('animate');
         void likeButton.offsetWidth;
@@ -1276,8 +1221,8 @@
           likeButton.classList.remove('animate');
         }, 700);
 
-        if (typeof window.syncLike === 'function') {
-          await window.syncLike(artId);
+        if (typeof window.addLike === 'function') {
+          await window.addLike(artId);
         }
       });
 
@@ -1358,61 +1303,26 @@
       artLikes: {}
     };
 
-    function isSupabaseConfigured() {
-      return Boolean(sb);
-    }
-
-    function getOrCreateUserId() {
-      const code = (localStorage.getItem('well1367_usercode') || '').trim();
-
-      if (code) {
-        return 'c_' + code;
-      }
-
-      let uid = localStorage.getItem('well1367_uid');
-
-      if (!uid) {
-        uid = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-        localStorage.setItem('well1367_uid', uid);
-      }
-
-      return uid;
-    }
-
-    function refreshFooterStats() {
+    function updateNumbers() {
       visitCount.textContent = Number(window.SITE_STATS.visits || 0).toLocaleString('ru-RU');
       reactionCount.textContent = Number(window.SITE_STATS.likes || 0).toLocaleString('ru-RU');
 
       document.querySelectorAll('.item').forEach(item => {
         const artId = item.dataset.artId;
-        const info = window.SITE_STATS.artLikes[artId] || {};
+        const count = Number(window.SITE_STATS.artLikes[artId] || 0);
         const label = item.querySelector('.like-count');
-        const button = item.querySelector('.like-button');
-        const icon = item.querySelector('.like-icon');
 
         if (label) {
-          label.textContent = Number(info.count || 0).toLocaleString('ru-RU');
-        }
-
-        if (button && icon) {
-          const liked = Boolean(info.liked);
-
-          button.classList.toggle('liked', liked);
-          icon.src = liked ? 'images/like-on.png' : 'images/like-off.png';
+          label.textContent = count.toLocaleString('ru-RU');
         }
       });
     }
 
     async function loadSiteData() {
-      if (!isSupabaseConfigured()) return;
+      if (!sb) return;
 
       try {
-        const uid = getOrCreateUserId();
-
-        const { data, error } = await sb
-          .rpc('get_site_data', {
-            p_user_id: uid
-          });
+        const { data, error } = await sb.rpc('get_site_data');
 
         if (error) throw error;
 
@@ -1420,50 +1330,41 @@
         window.SITE_STATS.likes = Number(data.likes || 0);
         window.SITE_STATS.artLikes = data.art_likes || {};
 
-        refreshFooterStats();
-
-        if (!sessionStorage.getItem('well1367_counted')) {
-          sessionStorage.setItem('well1367_counted', '1');
-          await addVisit();
-        }
+        updateNumbers();
       } catch (error) {
-        console.error('Ошибка загрузки данных Supabase:', error);
+        console.error('Ошибка загрузки статистики:', error);
       }
     }
 
     async function addVisit() {
-      if (!isSupabaseConfigured()) return;
+      if (!sb) return;
 
       try {
-        const { data, error } = await sb
-          .rpc('add_visit');
+        const { data, error } = await sb.rpc('add_visit');
 
         if (error) throw error;
 
         window.SITE_STATS.visits = Number(data || window.SITE_STATS.visits);
-        refreshFooterStats();
+        updateNumbers();
       } catch (error) {
         console.error('Ошибка добавления посещения:', error);
       }
     }
 
-    window.syncLike = async function (artId) {
-      if (!isSupabaseConfigured()) {
-        console.error('Supabase не подключён.');
-        return;
-      }
-
-      const uid = getOrCreateUserId();
+    window.addLike = async function (artId) {
+      if (!sb) return;
 
       try {
-        const { data, error } = await sb
-          .rpc('toggle_like', {
-            p_art_id: artId,
-            p_user_id: uid
-          });
+        const { data, error } = await sb.rpc('like_art', {
+          p_art_id: artId
+        });
 
         if (error) throw error;
 
+        window.SITE_STATS.artLikes[artId] = Number(data || 0);
+        window.SITE_STATS.likes = Number(window.SITE_STATS.likes || 0) + 1;
+
+        updateNumbers();
         await loadSiteData();
       } catch (error) {
         console.error('Ошибка сохранения лайка:', error);
@@ -1471,15 +1372,10 @@
       }
     };
 
-    window.getUserCode = function () {
-      return (localStorage.getItem('well1367_usercode') || '').trim();
-    };
+    loadSiteData();
+    addVisit();
 
-    (function initUserCodeButton() {
-      const button = document.getElementById('userCodeBtn');
-
-      if (!button) return;
-
-      const refreshLabel = () => {
-        const code = window.getUserCode();
-        button.textContent = code ? '👤 ' + code : '👤
+    setInterval(loadSiteData, 10000);
+  </script>
+</body>
+</html>

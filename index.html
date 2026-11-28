@@ -1,276 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pixel Art Works | well1367</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Art Works | well1367</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>PIXEL ART WORKS</h1>
+      <p class="subtitle">Автор well1367</p>
+    </header>
 
-    body {
-      min-height: 100vh;
-      background: #0a0a0f;
-      color: #e8e8e8;
-      font-family: Inter, Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      padding: 20px;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    h1 {
-      font-family: 'Press Start 2P', monospace;
-      color: #ff6b6b;
-      font-size: 28px;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      opacity: .8;
-    }
-
-    .panel {
-      max-width: 900px;
-      width: 100%;
-      margin: 0 auto 25px;
-      padding: 20px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 18px;
-      background: rgba(255,255,255,.07);
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 15px;
-    }
-
-    .item {
-      background: #14141a;
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .item img {
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      display: block;
-      image-rendering: pixelated;
-    }
-
-    .like-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px;
-      background: rgba(0,0,0,.35);
-    }
-
-    .like-button {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: none;
-      border: none;
-      color: #e8e8e8;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 10px;
-      cursor: pointer;
-    }
-
-    .like-button.liked {
-      color: #ff6b6b;
-    }
-
-    .like-icon {
-      width: 18px;
-      height: 18px;
-    }
-
-    footer {
-      margin-top: auto;
-      text-align: center;
-      padding: 20px;
-    }
-
-    .stats {
-      display: inline-flex;
-      gap: 25px;
-      padding: 15px 25px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 14px;
-      background: rgba(255,255,255,.07);
-      font-family: 'Press Start 2P', monospace;
-      font-size: 10px;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <h1>PIXEL ART WORKS</h1>
-    <p class="subtitle">Автор well1367</p>
-  </header>
-
-  <div class="panel">
-    <h2>Мои работы</h2>
-    <br>
-    <div class="gallery" id="gallery"></div>
-  </div>
-
-  <footer>
-    <div class="stats">
-      <span>Заходов: <span id="visitCount">0</span></span>
-      <span>Реакций: <span id="reactionCount">0</span></span>
+    <div class="panel">
+      <h2>Мои работы</h2>
+      <br />
+      <div class="gallery" id="gallery"></div>
     </div>
-  </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <footer>
+      <div class="stats">
+        <span>Заходов: <span id="visitCount">0</span></span>
+        <span>Реакций: <span id="reactionCount">0</span></span>
+      </div>
+    </footer>
 
-  <script>
-    const SUPABASE_URL = 'https://yonhqkjnonygeqdyutiw.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_85igzGFOPWb0gn2rbj7aNQ_7XnedNj6';
-
-    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    const ART_COUNT = 17;
-    const gallery = document.getElementById('gallery');
-    const visitCount = document.getElementById('visitCount');
-    const reactionCount = document.getElementById('reactionCount');
-
-    let siteData = {
-      visits: 0,
-      likes: 0,
-      art_likes: {}
-    };
-
-    function getOrCreateUserId() {
-      let uid = localStorage.getItem('well1367_uid');
-
-      if (!uid) {
-        uid = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-        localStorage.setItem('well1367_uid', uid);
-      }
-
-      return uid;
-    }
-
-    for (let i = 1; i <= ART_COUNT; i++) {
-      const artId = 'art' + i;
-
-      const item = document.createElement('div');
-      item.className = 'item';
-
-      item.innerHTML = `
-        <img src="images/art${i}.png" alt="Арт ${i}">
-        <div class="like-bar">
-          <button class="like-button" data-art="${artId}">
-            <img class="like-icon" src="images/like-off.png" alt="">
-            <span class="like-count">0</span>
-          </button>
-        </div>
-      `;
-
-      gallery.appendChild(item);
-    }
-
-    async function loadSiteData() {
-      const uid = getOrCreateUserId();
-
-      const { data, error } = await sb.rpc('get_site_data', {
-        p_user_id: uid
-      });
-
-      if (error) {
-        console.error('Ошибка загрузки:', error);
-        return;
-      }
-
-      siteData = data;
-
-      visitCount.textContent = siteData.visits;
-      reactionCount.textContent = siteData.likes;
-
-      document.querySelectorAll('.like-button').forEach(button => {
-        const artId = button.dataset.art;
-        const info = siteData.art_likes[artId] || {};
-        const liked = Boolean(info.liked);
-        const count = Number(info.count || 0);
-
-        button.classList.toggle('liked', liked);
-        button.querySelector('.like-icon').src = liked
-          ? 'images/like-on.png'
-          : 'images/like-off.png';
-
-        button.querySelector('.like-count').textContent = count;
-      });
-    }
-
-    async function addVisit() {
-      if (sessionStorage.getItem('well1367_visit_counted')) {
-        return;
-      }
-
-      sessionStorage.setItem('well1367_visit_counted', 'true');
-
-      const { data, error } = await sb.rpc('add_visit');
-
-      if (!error) {
-        siteData.visits = data;
-        visitCount.textContent = data;
-      }
-    }
-
-    document.addEventListener('click', async event => {
-      const button = event.target.closest('.like-button');
-
-      if (!button) return;
-
-      const artId = button.dataset.art;
-      const uid = getOrCreateUserId();
-
-      const { data, error } = await sb.rpc('toggle_like', {
-        p_art_id: artId,
-        p_user_id: uid
-      });
-
-      if (error) {
-        console.error('Ошибка лайка:', error);
-        alert('Лайк не сохранился. Проверь SQL в Supabase.');
-        return;
-      }
-
-      siteData.art_likes[artId] = data;
-
-      button.classList.toggle('liked', data.liked);
-      button.querySelector('.like-icon').src = data.liked
-        ? 'images/like-on.png'
-        : 'images/like-off.png';
-
-      button.querySelector('.like-count').textContent = data.count;
-
-      await loadSiteData();
-    });
-
-    loadSiteData();
-    addVisit();
-
-    setInterval(loadSiteData, 10000);
-  </script>
-
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+  </body>
 </html>

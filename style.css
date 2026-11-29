@@ -1,0 +1,110 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #0a0a0f;
+  color: #e8e8e8;
+  font-family: Inter, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-family: "Press Start 2P", monospace;
+  color: #ff6b6b;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  opacity: 0.8;
+  font-family: monospace;
+}
+
+.panel {
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto 25px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 15px;
+}
+
+.item {
+  background: #14141a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.item img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.like-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.like-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: #e8e8e8;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.like-button.liked {
+  color: #ff6b6b;
+}
+
+.like-icon {
+  width: 18px;
+  height: 18px;
+}
+
+footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 20px;
+}
+
+.stats {
+  display: inline-flex;
+  gap: 25px;
+  padding: 15px 25px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+}

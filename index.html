@@ -1376,3 +1376,40 @@
         window.SITE_STATS.visits = Number(data || window.SITE_STATS.visits);
         updateNumbers();
       } catch (error) {
+        console.error('Ошибка добавления посещения:', error);
+      }
+    }
+
+    window.toggleLike = async function (artId, button) {
+      if (!sb) return;
+
+      const uid = getOrCreateUserId();
+
+      try {
+        const { data, error } = await sb.rpc('toggle_like', {
+          p_art_id: artId,
+          p_user_id: uid
+        });
+
+        if (error) throw error;
+
+        window.SITE_STATS.artLikes[artId] = {
+          count: Number(data.count || 0),
+          liked: Boolean(data.liked)
+        };
+
+        updateNumbers();
+        await loadSiteData();
+      } catch (error) {
+        console.error('Ошибка сохранения лайка:', error);
+        alert('Лайк не сохранился. Проверь SQL в Supabase.');
+      }
+    };
+
+    loadSiteData();
+    addVisit();
+
+    setInterval(loadSiteData, 10000);
+  </script>
+</body>
+</html>

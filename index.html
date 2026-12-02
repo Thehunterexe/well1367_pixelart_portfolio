@@ -2,84 +2,15 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- ===== SEO: well1367 / пиксель-арт ===== -->
-  <title>well1367 — пиксель-арт художник, анимация и игровые ассеты | Pixel Art Works</title>
-
-  <meta name="description" content="Официальное портфолио well1367: пиксель-арт, спрайты, покадровая анимация, игровые ассеты, персонажи, окружение и тайлсеты. Работаю в Aseprite, делаю графику для инди-игр на Godot. Заказы и сотрудничество: Telegram @well1367.">
-
-  <meta name="keywords" content="well1367, well 1367, пиксель арт художник, pixel art artist, пиксель арт портфолио, пиксель арт заказы, Aseprite художник, спрайты для игр, игровые ассеты, pixel art animation, анимация спрайтов, Godot, инди разработка, pixel art well1367">
-
-  <meta name="author" content="well1367">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-
-  <link rel="canonical" href="https://thehunterexe.github.io/well1367_pixelart_portfolio/">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Pixel Art Works — well1367">
-  <meta property="og:title" content="well1367 — пиксель-арт художник и инди-разработчик">
-  <meta property="og:description" content="Портфолио well1367: пиксель-арт, анимация, спрайты, игровые ассеты и инди-разработка. Aseprite, Godot, заказы и коллаборации.">
-  <meta property="og:url" content="https://thehunterexe.github.io/well1367_pixelart_portfolio/">
-  <meta property="og:image" content="https://thehunterexe.github.io/well1367_pixelart_portfolio/avatar.png">
-  <meta property="og:image:width" content="110">
-  <meta property="og:image:height" content="110">
-  <meta property="og:image:alt" content="Аватар пиксель-арт художника well1367">
-  <meta property="og:locale" content="ru_RU">
-
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="well1367 — пиксель-арт художник и инди-разработчик">
-  <meta name="twitter:description" content="Портфолио well1367: пиксель-арт, анимация, спрайты, игровые ассеты, Aseprite и Godot.">
-  <meta name="twitter:image" content="https://thehunterexe.github.io/well1367_pixelart_portfolio/avatar.png">
-
   <link rel="icon" type="image/png" href="favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pixel Art Works — пиксель-арт автора well1367">
   <meta name="theme-color" content="#0a0a0f">
+  <title>Pixel Art Works | well1367</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "well1367",
-    "alternateName": "well",
-    "url": "https://thehunterexe.github.io/well1367_pixelart_portfolio/",
-    "image": "https://thehunterexe.github.io/well1367_pixelart_portfolio/avatar.png",
-    "jobTitle": "Пиксель-арт художник и инди-разработчик",
-    "description": "Пиксель-арт художник well1367: спрайты, покадровая анимация, игровые ассеты, персонажи, окружение и тайлсеты для инди-игр. Работаю в Aseprite и Godot.",
-    "knowsAbout": [
-      "Pixel Art",
-      "Пиксель-арт",
-      "Aseprite",
-      "Спрайты",
-      "Покадровая анимация",
-      "Игровые ассеты",
-      "Godot",
-      "Инди-разработка"
-    ],
-    "sameAs": [
-      "https://t.me/well1367",
-      "https://tiktok.com/@well_2593",
-      "https://steamcommunity.com/profiles/76561199836328096/"
-    ]
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Pixel Art Works — well1367",
-    "url": "https://thehunterexe.github.io/well1367_pixelart_portfolio/",
-    "inLanguage": "ru-RU",
-    "author": {
-      "@type": "Person",
-      "name": "well1367"
-    }
-  }
-  </script>
 
   <style>
     :root {
@@ -326,9 +257,9 @@
 
     .avatar-speech {
       position: absolute;
-      top: -52px;
+      top: -58px;
       left: 50%;
-      transform: translateX(-50%) scale(0.85);
+      transform: translateX(-50%) translateY(8px) scale(.9);
       padding: 10px 14px;
       border-radius: 14px;
       background: #fff;
@@ -338,7 +269,7 @@
       white-space: nowrap;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity .35s ease, transform .35s cubic-bezier(.22,1.4,.36,1);
       z-index: 20;
     }
 
@@ -357,7 +288,7 @@
 
     .avatar-speech.visible {
       opacity: 1;
-      transform: translateX(-50%) scale(1);
+      transform: translateX(-50%) translateY(0) scale(1);
     }
 
     .author-info {
@@ -468,13 +399,27 @@
     }
 
     .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(42vw, 160px), 1fr));
-      gap: clamp(10px, 3vw, 18px);
+      column-count: 2;
+      column-gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .gallery {
+        column-count: 3;
+        column-gap: 16px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .gallery {
+        column-count: 4;
+      column-gap: 18px;
+      }
     }
 
     .item {
-      aspect-ratio: 1 / 1;
+      break-inside: avoid;
+      margin-bottom: 14px;
       overflow: hidden;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.06);
@@ -495,37 +440,26 @@
     }
 
     .item:hover .item-image img {
-      transform: scale(1.2) rotate(2deg);
+      transform: scale(1.06);
     }
 
-    .item-image img {
-      transition: transform 0.4s ease;
+    .size-small {
+      width: 78%;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    .item.clicked {
-      animation: artReaction 0.6s cubic-bezier(0.22, 1.4, 0.36, 1);
+    .size-medium {
+      width: 100%;
     }
 
-    @keyframes artReaction {
-      0% {
-        transform: scale(1);
-      }
-      20% {
-        transform: scale(1.18) rotate(-4deg);
-        border-color: #fff;
-        box-shadow:
-          0 0 0 6px rgba(255, 255, 255, 0.2),
-          0 0 40px rgba(255, 107, 107, 0.65);
-      }
-      45% {
-        transform: scale(0.9) rotate(3deg);
-      }
-      70% {
-        transform: scale(1.08) rotate(-2deg);
-      }
-      100% {
-        transform: scale(1) rotate(0deg);
-      }
+    .size-large {
+      width: 100%;
+      transform: scale(1.06);
+    }
+
+    .size-large:hover {
+      transform: scale(1.06);
     }
 
     .item-image {
@@ -538,8 +472,8 @@
 
     .item img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      object-fit: contain;
       display: block;
       image-rendering: pixelated;
       pointer-events: none;
@@ -556,80 +490,6 @@
       color: #aaa;
       font-size: 12px;
       background: #14141a;
-    }
-
-    .like-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(0, 0, 0, 0.28);
-    }
-
-    .like-button {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-family: var(--font-pixel);
-      font-size: 11px;
-      cursor: pointer;
-      padding: 6px;
-      border-radius: 8px;
-      transition: color 0.2s ease, transform 0.15s ease;
-      touch-action: manipulation;
-    }
-
-    .like-button:hover {
-      color: var(--accent);
-      transform: scale(1.08);
-    }
-
-    .like-button.liked {
-      color: var(--accent);
-    }
-
-    .like-icon {
-      width: 18px;
-      height: 18px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .like-button.animate .like-icon {
-      animation: likeReaction 0.65s cubic-bezier(0.22, 1.4, 0.36, 1);
-    }
-
-    @keyframes likeReaction {
-      0% {
-        transform: scale(1);
-      }
-      20% {
-        transform: scale(2) rotate(-18deg);
-        filter: drop-shadow(0 0 10px rgba(255, 107, 107, 0.8));
-      }
-      40% {
-        transform: scale(0.7) rotate(12deg);
-      }
-      60% {
-        transform: scale(1.35) rotate(-8deg);
-      }
-      80% {
-        transform: scale(0.9) rotate(4deg);
-      }
-      100% {
-        transform: scale(1) rotate(0deg);
-        filter: none;
-      }
-    }
-
-    .like-count {
-      font-size: 10px;
-      opacity: 0.85;
     }
 
     footer {
@@ -688,30 +548,53 @@
       transition: transform 0.3s ease;
     }
 
-    .site-stats {
-      display: flex;
-      flex-direction: column;
+    .shutdown-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      display: none;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      width: 100%;
-      max-width: 420px;
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06);
-      font-family: var(--font-pixel);
-      font-size: clamp(9px, 2.8vw, 13px);
-      color: var(--text);
+      padding: 24px;
+      text-align: center;
+      background: #000;
+      color: #fff;
+      opacity: 0;
+      transition: opacity .45s ease;
     }
 
-    .stat-row {
+    .shutdown-overlay.active {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      width: 100%;
+      opacity: 1;
+    }
+
+    .shutdown-box {
+      max-width: 460px;
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 18px;
+      background: rgba(255,255,255,.06);
+      font-family: var(--font-pixel);
+      font-size: clamp(11px, 3.2vw, 15px);
+      line-height: 1.7;
+    }
+
+    .shutdown-button {
+      margin-top: 18px;
+      padding: 10px 16px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 10px;
+      background: transparent;
+      color: #fff;
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .shutdown-button:hover {
+      background: rgba(255,255,255,.12);
+      transform: scale(1.05);
     }
 
     .modal-overlay {
@@ -831,7 +714,6 @@
     body.lite-mode h1,
     body.lite-mode .section-title,
     body.lite-mode .subtitle,
-    body.lite-mode .site-stats,
     body.lite-mode .aseprite-badge,
     body.lite-mode .mode-toggle,
     body.lite-mode .close-modal {
@@ -923,11 +805,6 @@
       background: #2a2a2a !important;
     }
 
-    body.lite-mode .site-stats {
-      background: #181818 !important;
-      border-color: #444 !important;
-    }
-
     @media (max-width: 480px) {
       .welcome-box {
         flex-direction: column;
@@ -970,7 +847,6 @@
       h1,
       .section-title,
       .item.clicked,
-      .like-button.animate .like-icon,
       .modal-image-container {
         animation: none !important;
       }
@@ -1024,7 +900,7 @@
           fetchpriority="high"
         >
 
-        <span class="avatar-speech" id="avatarSpeech">Здрасте)</span>
+        <span class="avatar-speech" id="avatarSpeech">Здрасте :3</span>
       </button>
 
       <div class="author-info">
@@ -1171,23 +1047,15 @@
       </a>
     </div>
 
-    <div class="site-stats">
-      <div class="stat-row">
-        <span>Заходов на сайт:</span>
-        <span id="visitCount">0</span>
-      </div>
-
-      <div class="stat-row">
-        <span>Количество реакций:</span>
-        <span id="reactionCount">0</span>
-      </div>
-
-      <button type="button" id="userCodeBtn" title="Код пользователя для синхронизации лайков между устройствами"
-        style="margin-top:10px;background:none;border:1px solid currentColor;border-radius:8px;padding:4px 10px;color:inherit;font:inherit;cursor:pointer;opacity:.75;">
-        👤 Код
-      </button>
-    </div>
   </footer>
+
+  <div id="shutdownOverlay" class="shutdown-overlay" role="alertdialog" aria-modal="true" aria-label="Сайт временно закрыт">
+    <div class="shutdown-box">
+      ТЫ ЧЕ СЕБЕ ПОЗВОЛЯЕШЬ :(<br><br>
+      Сайт закрылся из-за чрезмерного количества тыков по аватарке.<br><br>
+      <button id="returnButton" class="shutdown-button" type="button">Вернуться на сайт</button>
+    </div>
+  </div>
 
   <div id="zoomModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
     <div class="modal-image-container">
@@ -1210,11 +1078,16 @@
     const modalImg = document.getElementById('zoomImg');
     const modeToggle = document.getElementById('modeToggle');
     const welcome = document.getElementById('welcome');
-    const visitCount = document.getElementById('visitCount');
-    const reactionCount = document.getElementById('reactionCount');
+    const body = document.body;
+
     const avatarButton = document.getElementById('avatarButton');
     const avatarSpeech = document.getElementById('avatarSpeech');
-    const body = document.body;
+    const shutdownOverlay = document.getElementById('shutdownOverlay');
+    const returnButton = document.getElementById('returnButton');
+
+    let avatarClicks = 0;
+    let speechTimer;
+    let isSiteClosed = false;
 
     function closeWelcome() {
       welcome.classList.add('hidden');
@@ -1227,109 +1100,41 @@
     welcome.addEventListener('click', closeWelcome);
     setTimeout(closeWelcome, 4000);
 
-    function getLikes() {
-      try {
-        return JSON.parse(localStorage.getItem('well1367_art_likes') || '{}');
-      } catch {
-        return {};
+    function shuffle(array) {
+      const items = array.slice();
+
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
       }
+
+      return items;
     }
 
-    // Ключ в localStorage, в котором хранится "уже лайкнуто" по каждому арту
-    const LIKED_KEY = 'well1367_art_likes';
-
-    function isArtLiked(artId) {
-      try {
-        const map = JSON.parse(localStorage.getItem(LIKED_KEY) || '{}');
-        return Boolean(map[artId]);
-      } catch {
-        return false;
-      }
+    function getRandomSizeClass() {
+      const variants = ['size-small', 'size-medium', 'size-large'];
+      return variants[Math.floor(Math.random() * variants.length)];
     }
 
-    // Проверяем обе схемы ключей (старую и новую), чтобы ничего не потерялось
-    function isArtLikedAny(artId) {
-      if (isArtLiked(artId)) return true;
-      return localStorage.getItem('well1367_liked_' + artId) === 'true';
-    }
+    const shuffledArts = shuffle(artFiles);
 
-    function setArtLiked(artId, liked) {
-      try {
-        const map = JSON.parse(localStorage.getItem(LIKED_KEY) || '{}');
-        if (liked) {
-          map[artId] = true;
-        } else {
-          delete map[artId];
-        }
-        localStorage.setItem(LIKED_KEY, JSON.stringify(map));
-      } catch {}
-    }
+    const galleryFragment = document.createDocumentFragment();
 
-    function saveLikes(likes) {
-      localStorage.setItem('well1367_art_likes', JSON.stringify(likes));
-    }
-
-    function updateReactionCount() {
-      // Если Supabase подключён — счётчик реакций ведёт облако (см. refreshFooterStats)
-      if (typeof window.SITE_STATS !== 'undefined') {
-        reactionCount.textContent = Number(window.SITE_STATS.likes || 0).toLocaleString('ru-RU');
-        return;
-      }
-      const likes = getLikes();
-      const totalReactions = Object.values(likes).filter(Boolean).length;
-
-      reactionCount.textContent = totalReactions.toLocaleString('ru-RU');
-    }
-
-    function getVisitCount() {
-      return Number(localStorage.getItem('well1367_visits') || 0);
-    }
-
-    function countVisit() {
-      const visits = getVisitCount() + 1;
-
-      localStorage.setItem('well1367_visits', String(visits));
-      visitCount.textContent = visits.toLocaleString('ru-RU');
-    }
-
-    // Счётчики ведёт облако (Supabase). Локальные функции countVisit/updateReactionCount
-    // остаются только как запасной вариант, если облако недоступно.
-    // Здесь намеренно НЕ увеличиваем локальный счётчик — иначе цифры будут расходиться.
-    updateReactionCount();
-
-    let speechTimer;
-
-    avatarButton.addEventListener('click', () => {
-      avatarSpeech.classList.add('visible');
-
-      clearTimeout(speechTimer);
-
-      speechTimer = setTimeout(() => {
-        avatarSpeech.classList.remove('visible');
-      }, 2200);
-    });
-
-    artFiles.forEach((src, index) => {
-      const artId = `art${index + 1}`;
-      const isLiked = isArtLikedAny(artId);
-
+    shuffledArts.forEach((src, index) => {
       const item = document.createElement('div');
-      item.className = 'item';
+      item.className = 'item ' + getRandomSizeClass();
       item.dataset.src = src;
-      item.dataset.artId = artId;
 
       const imageWrapper = document.createElement('div');
       imageWrapper.className = 'item-image';
 
       const img = document.createElement('img');
       img.src = src;
-      img.alt = `Арт ${index + 1}`;
+      img.alt = `Пиксель-арт работа well1367 №${index + 1}`;
       img.loading = 'lazy';
       img.decoding = 'async';
 
       img.addEventListener('error', () => {
-        console.error('Не удалось загрузить изображение:', img.src);
-
         imageWrapper.innerHTML = `
           <div class="img-fallback">
             Не найден файл:<br>
@@ -1339,103 +1144,22 @@
       });
 
       imageWrapper.appendChild(img);
-
-      const likeBar = document.createElement('div');
-      likeBar.className = 'like-bar';
-
-      const likeButton = document.createElement('button');
-      likeButton.className = 'like-button' + (isLiked ? ' liked' : '');
-      likeButton.type = 'button';
-
-      likeButton.innerHTML = `
-        <img
-          class="like-icon"
-          src="${isLiked ? 'images/like-on.png' : 'images/like-off.png'}"
-          alt="Лайк"
-          width="18"
-          height="18"
-          loading="lazy"
-        >
-        <span class="like-count">${isLiked ? '1' : '0'}</span>
-      `;
-
-      likeButton.addEventListener('click', async event => {
-        event.stopPropagation();
-
-        const wasLiked = isArtLikedAny(artId);
-
-        // 1) Мгновенный отклик интерфейса (локально)
-        setArtLiked(artId, !wasLiked);
-
-        const nowLiked = !wasLiked;
-
-        likeButton.classList.toggle('liked', nowLiked);
-
-        likeButton.querySelector('.like-icon').src = nowLiked
-          ? 'images/like-on.png'
-          : 'images/like-off.png';
-
-        likeButton.querySelector('.like-count').textContent = nowLiked ? '1' : '0';
-
-        updateReactionCount();
-
-        likeButton.classList.remove('animate');
-
-        void likeButton.offsetWidth;
-
-        likeButton.classList.add('animate');
-
-        setTimeout(() => {
-          likeButton.classList.remove('animate');
-        }, 700);
-
-        // 2) Отправка в облако (синхронизация между устройствами).
-        //    syncLike сам решит, был ли лайк, поэтому при ошибке сети откатим локальное состояние.
-        if (typeof window.syncLike === 'function') {
-          const before = isArtLikedAny(artId);
-          await window.syncLike(artId);
-          const after = isArtLikedAny(artId);
-          if (before === after) {
-            // запись в облако не удалась — возвращаем как было
-            setArtLiked(artId, wasLiked);
-            likeButton.classList.toggle('liked', wasLiked);
-            likeButton.querySelector('.like-icon').src = wasLiked
-              ? 'images/like-on.png'
-              : 'images/like-off.png';
-            likeButton.querySelector('.like-count').textContent = wasLiked ? '1' : '0';
-            updateReactionCount();
-          }
-        }
-      });
-
-      likeBar.appendChild(likeButton);
-
       item.appendChild(imageWrapper);
-      item.appendChild(likeBar);
-
-      gallery.appendChild(item);
+      galleryFragment.appendChild(item);
     });
+
+    gallery.appendChild(galleryFragment);
 
     gallery.addEventListener('click', event => {
       const item = event.target.closest('.item');
 
-      if (!item || !item.dataset.src) {
+      if (!item || !item.dataset.src || isSiteClosed) {
         return;
       }
 
-      item.classList.remove('clicked');
-
-      void item.offsetWidth;
-
-      item.classList.add('clicked');
-
-      setTimeout(() => {
-        modalImg.src = item.dataset.src;
-        modal.classList.add('active');
-        body.style.overflow = 'hidden';
-
-        item.classList.remove('clicked');
-      }, 520);
+      modalImg.src = item.dataset.src;
+      modal.classList.add('active');
+      body.style.overflow = 'hidden';
     });
 
     function closeZoom() {
@@ -1458,6 +1182,49 @@
       }
     });
 
+    function showSpeech(text, duration = 2200) {
+      avatarSpeech.textContent = text;
+      avatarSpeech.classList.add('visible');
+
+      clearTimeout(speechTimer);
+
+      speechTimer = setTimeout(() => {
+        avatarSpeech.classList.remove('visible');
+      }, duration);
+    }
+
+    function closeSite() {
+      isSiteClosed = true;
+      avatarSpeech.classList.remove('visible');
+      shutdownOverlay.classList.add('active');
+      body.style.overflow = 'hidden';
+    }
+
+    function returnToSite() {
+      isSiteClosed = false;
+      avatarClicks = 0;
+      shutdownOverlay.classList.remove('active');
+      body.style.overflow = '';
+      showSpeech('Ну ладно... здрасте :3', 2600);
+    }
+
+    avatarButton.addEventListener('click', () => {
+      if (isSiteClosed) return;
+
+      avatarClicks++;
+
+      if (avatarClicks >= 7) {
+        showSpeech('ТЫ ЧЕ СЕБЕ ПОЗВОЛЯЕШЬ :(', 1600);
+
+        setTimeout(closeSite, 1600);
+        return;
+      }
+
+      showSpeech('Здрасте :3');
+    });
+
+    returnButton.addEventListener('click', returnToSite);
+
     function updateToggleText() {
       modeToggle.textContent = body.classList.contains('lite-mode')
         ? 'Обычная версия'
@@ -1470,212 +1237,6 @@
     });
 
     updateToggleText();
-  </script>
-
-  <!-- ================= SUPABASE (синхронизация между устройствами) ================= -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    // >>> ВСТАВЬ СЮДА СВОИ ДАННЫЕ ИЗ SUPABASE:
-    // Project Settings -> Data API -> Project URL и Publishable key (anon key)
-    const SUPABASE_URL = 'https://yonhqkjnonygeqdyutiw.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_85igzGFOPWb0gn2rbj7aNQ_7XnedNj6';
-
-    if (typeof window.supabase === 'undefined') {
-      console.warn('Библиотека Supabase не загрузилась — сайт работает без синхронизации.');
-    }
-
-    const sb = (typeof window.supabase !== 'undefined')
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-      : null;
-
-    // Глобальное состояние, синхронизируемое с Supabase
-    window.SITE_STATS = { visits: 0, likes: 0 };
-
-    function isSupabaseConfigured() {
-      return sb !== null
-        && SUPABASE_URL.startsWith('https://')
-        && !SUPABASE_URL.includes('ВАШ_КОД_ПРОЕКТА');
-    }
-
-    // Обновление цифр в футере ("Заходов на сайт" / "Количество реакций")
-    window.refreshFooterStats = function () {
-      visitCount.textContent = Number(window.SITE_STATS.visits || 0).toLocaleString('ru-RU');
-      reactionCount.textContent = Number(window.SITE_STATS.likes || 0).toLocaleString('ru-RU');
-    };
-
-    // Подсветка кнопок лайков, которые этот пользователь уже ставил
-    function paintLikeButtons() {
-      document.querySelectorAll('.item').forEach(item => {
-        const id = item.dataset.artId;
-        if (!id) return;
-        const liked = isArtLikedAny(id);
-        const btn = item.querySelector('.like-button');
-        if (!btn) return;
-        btn.classList.toggle('liked', liked);
-        btn.querySelector('.like-icon').src = liked ? 'images/like-on.png' : 'images/like-off.png';
-        btn.querySelector('.like-count').textContent = liked ? '1' : '0';
-      });
-    }
-
-    // Загрузка статистики из Supabase + засчёт одного захода на_visit (load)
-    async function loadStatsFromCloud() {
-      if (!isSupabaseConfigured()) return;
-      try {
-        const { data, error } = await sb.from('stats').select('name,count');
-        if (error) throw error;
-        const map = {};
-        (data || []).forEach(r => { map[r.name] = Number(r.count) || 0; });
-        window.SITE_STATS.visits = map.visits || 0;
-        window.SITE_STATS.likes = map.likes || 0;
-        refreshFooterStats();
-        paintLikeButtons();
-
-        // +1 визит (не чаще одного раза за сессию, чтобы не накручивать при обновлении)
-        if (!sessionStorage.getItem('well1367_counted')) {
-          sessionStorage.setItem('well1367_counted', '1');
-          await addVisit();
-        }
-      } catch (e) {
-        console.warn('Supabase: не удалось загрузить статистику', e);
-      }
-    }
-
-    async function addVisit() {
-      if (!isSupabaseConfigured()) return;
-      try {
-        const { data, error } = await sb
-          .rpc('increment_stat', { p_name: 'visits', p_delta: 1 });
-        if (error) throw error;
-        const row = Array.isArray(data) ? data[0] : data;
-        window.SITE_STATS.visits = Number(row?.count ?? window.SITE_STATS.visits + 1);
-        refreshFooterStats();
-      } catch (e) {
-        console.warn('Supabase: не удалось увеличить счётчик посещений', e);
-      }
-    }
-
-    // Like/unlike конкретного арта через Supabase (атомарно, без гонок)
-    window.syncLike = async function (artId) {
-      const wasLiked = isArtLikedAny(artId);
-      const delta = wasLiked ? -1 : 1;
-
-      if (!isSupabaseConfigured()) return;
-
-      try {
-        // 1) Атомарно меняем общий счётчик лайков
-        const { data, error } = await sb
-          .rpc('increment_stat', { p_name: 'likes', p_delta: delta });
-        if (error) throw error;
-        const row = Array.isArray(data) ? data[0] : data;
-        window.SITE_STATS.likes = Math.max(0, Number(row?.count ?? window.SITE_STATS.likes + delta));
-
-        // 2) Запоминаем, кто именно лайкнул (для синхронизации между устройствами).
-        //    id пользователя храним в localStorage — он постоянен на устройстве,
-        //    а список "кто лайкнул" живёт в облаке.
-        const uid = getOrCreateUserId();
-        const {  likedRow, error: e2 } = await sb
-          .from('liked_users').select('users').eq('art_id', artId).single();
-        let users = Array.isArray(likedRow?.users) ? likedRow.users.slice() : [];
-        if (wasLiked) {
-          users = users.filter(u => u !== uid);
-        } else if (!users.includes(uid)) {
-          users.push(uid);
-        }
-        const { error: e3 } = await sb
-          .from('liked_users')
-          .upsert({ art_id: artId, users: users }, { onConflict: 'art_id' });
-        if (e3) console.warn('Supabase: не удалось сохранить список лайкнувших', e3);
-      } catch (e) {
-        console.warn('Supabase: ошибка записи лайка', e);
-        return; // если облако недоступно — не меняем локальное состояние
-      }
-
-      setArtLiked(artId, !wasLiked);
-      refreshFooterStats();
-    };
-
-    // ==== Идентификация пользователя между устройствами ====
-    // На каждом устройстве есть свой ID. Чтобы лайки синхронизировались
-    // между телефоном и компьютером — введите один и тот же "код пользователя"
-    // на обоих устройствах (кнопка «Код» в футере сайта).
-    window.getUserCode = function () {
-      return (localStorage.getItem('well1367_usercode') || '').trim();
-    };
-
-    function getOrCreateUserId() {
-      const code = window.getUserCode();
-      if (code) return 'c_' + code; // общий код: одинаков на всех устройствах
-      let uid = localStorage.getItem('well1367_uid');
-      if (!uid) {
-        uid = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-        localStorage.setItem('well1367_uid', uid);
-      }
-      return uid;
-    }
-
-    // Кнопка ввода кода пользователя (в футере рядом со счётчиками)
-    (function initUserCodeButton() {
-      const btn = document.getElementById('userCodeBtn');
-      if (!btn) return;
-      const refreshLabel = () => {
-        const c = window.getUserCode();
-        btn.textContent = c ? '👤 ' + c : '👤 Код';
-        btn.title = c
-          ? 'Код пользователя: ' + c + ' (нажмите, чтобы изменить)'
-          : 'Введите один и тот же код на всех ваших устройствах, чтобы лайки синхронизировались';
-      };
-      btn.addEventListener('click', () => {
-        const cur = window.getUserCode();
-        const val = prompt(
-          'Придумайте ЛЮБОЙ код (например: maxim1367).\n' +
-          'Введите ЕГО ЖЕ на телефоне и на компьютере — тогда лайки будут общие.\n' +
-          'Оставьте пустым, чтобы сбросить.',
-          cur
-        );
-        if (val === null) return; // отмена
-        const clean = val.trim().replace(/[^A-Za-zА-Яа-я0-9_-]/g, '').slice(0, 32);
-        if (clean) {
-          localStorage.setItem('well1367_usercode', clean);
-        } else {
-          localStorage.removeItem('well1367_usercode');
-        }
-        refreshLabel();
-        loadMyLikesFromCloud(); // сразу перерисовать лайки под нового пользователя
-      });
-      refreshLabel();
-    })();
-
-    // При загрузке подтягиваем из облака, какие арты уже лайкал ЭТОТ пользователь
-    async function loadMyLikesFromCloud() {
-      if (!isSupabaseConfigured()) return;
-      try {
-        const uid = getOrCreateUserId();
-        const { data, error } = await sb.from('liked_users').select('art_id,users');
-        if (error || !data) return;
-        data.forEach(row => {
-          const users = Array.isArray(row.users) ? row.users : [];
-          setArtLiked(row.art_id, users.includes(uid));
-        });
-        paintLikeButtons();
-      } catch (e) { /* тихо */ }
-    }
-
-    // Раз в 15 секунд подтягиваем актуальные цифры с сервера (синхронизация между устройствами)
-    setInterval(async () => {
-      if (!isSupabaseConfigured()) return;
-      try {
-        const { data, error } = await sb.from('stats').select('name,count');
-        if (error || !data) return;
-        const map = {};
-        data.forEach(r => { map[r.name] = Number(r.count) || 0; });
-        window.SITE_STATS.visits = map.visits || 0;
-        window.SITE_STATS.likes = map.likes || 0;
-        refreshFooterStats();
-      } catch (e) { /* тихо */ }
-    }, 15000);
-
-    loadStatsFromCloud();
-    loadMyLikesFromCloud();
   </script>
 </body>
 </html>
